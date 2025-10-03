@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Morten Granheim – Bygg • Medicin • Nomadliv</title>
+  <meta name="description" content="Jag kombinerar byggjobb för inkomst med medicinsk utbildning och volontärinsatser för mening. Här dokumenterar jag vägen: FREC5, PPA Combat Medic, Mexiko och spanska." />
+  <meta property="og:title" content="Morten Granheim – Bygg • Medicin • Nomadliv" />
+  <meta property="og:description" content="Bygga för cash, medicin för mening. FREC5, PPA Combat Medic, Mexiko och spanska." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --card: #11131a;
+      --text: #e6e8ef;
+      --muted: #a7adbb;
+      --accent: #6ee7b7;   /* mint/grön */
+      --accent2:#60a5fa;   /* blå */
+      --line: #262a36;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --maxw: 1100px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f8fb; --card:#ffffff; --text:#0c1222; --muted:#465169; --line:#e8eaf1; 
+        --shadow: 0 12px 28px rgba(0,0,0,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";}
+    body{background:var(--bg); color:var(--text); line-height:1.6;}
+    a{color:var(--accent2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:24px}
+    header.nav{
+      position:sticky; top:0; z-index:20; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 24px; max-width:var(--maxw); margin:0 auto;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.3px}
+    .brand-avatar{
+      width:36px; height:36px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .nav-links{display:flex; gap:18px; flex-wrap:wrap}
+    .nav-links a{opacity:.9}
+    .theme-toggle{
+      border:1px solid var(--line); background:var(--card); color:var(--text);
+      padding:8px 12px; border-radius:999px; cursor:pointer; box-shadow:var(--shadow);
+    }
+    .hero{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:28px; padding:40px 24px 10px; align-items:center;
+    }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:28px;} }
+    .hero-card{
+      background:linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 10%) 0%, var(--card) 100%);
+      border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0 0 10px; font-size:clamp(28px, 3.2vw, 42px); line-height:1.15}
+    .tagline{color:var(--muted); margin:8px 0 18px;}
+    .quick{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .chip{
+      border:1px solid var(--line); background:color-mix(in oklab, var(--card) 90%, transparent);
+      padding:8px 12px; border-radius:999px; font-size:.95rem
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; font-weight:600;
+      border:1px solid var(--line); background:var(--card); color:var(--text); box-shadow:var(--shadow);
+    }
+    .btn.primary{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#03131a; border:none; }
+    .grid{display:grid; gap:22px}
+    .two{grid-template-columns:1fr 1fr}
+    .three{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){ .two,.three{grid-template-columns:1fr} }
+    section{padding:26px 24px}
+    h2{font-size:clamp(22px,2.2vw,28px); margin:0 0 16px}
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+    }
+    .muted{color:var(--muted)}
+    .list{display:grid; gap:10px; margin:0; padding:0; list-style:none}
+    .list li{display:flex; gap:10px; align-items:flex-start}
+    .dot{width:9px; height:9px; border-radius:50%; background: var(--accent); margin-top:.6rem; flex:0 0 9px}
+    .timeline{position:relative; padding-left:20px}
+    .timeline::before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--line)}
+    .timeline-item{position:relative; padding:8px 0 8px 18px}
+    .timeline-item::before{content:""; position:absolute; left:-2px; top:16px; width:10px; height:10px; background:var(--accent2); border-radius:50%;}
+    .badge{display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:.85rem}
+    .kicker{font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+    .post{display:grid; gap:8px}
+    .post h3{margin:0}
+    .post-meta{font-size:.9rem; color:var(--muted)}
+    footer{border-top:1px solid var(--line); padding:28px 24px 50px; text-align:center; color:var(--muted)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;}
+    .inline-code{background:color-mix(in oklab, var(--card) 80%, transparent); border:1px dashed var(--line); padding:.2rem .45rem; border-radius:7px; font-size:.95rem}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+  </style>
+</head>
+<body>
+  <header class="nav" role="navigation" aria-label="Huvudnavigation">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-avatar" aria-hidden="true"></div>
+        <div>Morten Granheim</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#om">Om</a>
+        <a href="#mission">Mission</a>
+        <a href="#roadmap">Vägkarta</a>
+        <a href="#portfolio">Profil</a>
+        <a href="#blogg">Blogg</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Växla tema">🌓</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-card">
+        <div class="kicker">Bygg • Medicin • Nomadliv</div>
+        <h1>Bygga för <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">inkomst</span>. Medicin för <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">mening</span>.</h1>
+        <p class="tagline">Jag kombinerar betongarbete i Norden med medicinsk utbildning och volontäruppdrag i Latinamerika. På vägen lär jag mig spanska, bygger kompetens (FREC5, PPA Combat Medic) och delar det som faktiskt funkar.</p>
+        <div class="quick">
+          <span class="chip">Borås, Sverige</span>
+          <span class="chip">Svenska • Norska • Engelska • Spanska (på väg)</span>
+          <span class="chip">Fokus: austere / prehospital care</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#blogg">Läs bloggen</a>
+          <a class="btn" href="#kontakt">Kontakta mig</a>
+        </div>
+      </div>
+      <div class="grid" style="gap:22px">
+        <div class="card">
+          <div class="kicker">Snabbprofil</div>
+          <ul class="list">
+            <li><span class="dot"></span><div><strong>Bakgrund:</strong> Betongarbetare (armering, form, tungt bygge).</div></li>
+            <li><span class="dot"></span><div><strong>Medicinsk väg:</strong> FREC3 → FREC5 (plan) → PPA Combat Medic → praktik/volontär i Mexiko.</div></li>
+            <li><span class="dot"></span><div><strong>Språk:</strong> Lär spanska för att kunna bidra i Latinamerika.</div></li>
+            <li><span class="dot"></span><div><strong>Mål:</strong> En enkel, fri livsstil: arbete för stabil ekonomi, medicin för mening.</div></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="kicker">Just nu</div>
+          <ul class="list">
+            <li><span class="dot"></span><div>Tränar, sparar pengar, och förbereder för Mexiko.</div></li>
+            <li><span class="dot"></span><div>Skriver korta fältnära texter: kostnader, upplägg, misstag, spanska.</div></li>
+            <li><span class="dot"></span><div>Bygger nätverk mot NGO:er och kliniker (lågbetalda uppdrag är ok).</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OM -->
+    <section id="om">
+      <h2>Om mig</h2>
+      <div class="grid two">
+        <div class="card">
+          <p>Jag heter <strong>Morten Granheim</strong>. Jag har valt en väg som är praktisk och jordnära: jobba bygg för att finansiera ett nomadiskt liv där jag samtidigt utbildar mig inom prehospital och austere medicin, volontärar i miljöer där händer behövs, och lär mig spanska för att kunna bidra bredare i Latinamerika.</p>
+          <p>Det här är inte en klassisk karriärsajt. Det är en ärlig loggbok över vad som faktiskt krävs: kostnader, tid, energi, och vad man får tillbaka.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">Principer</div>
+          <ul class="list">
+            <li><span class="dot"></span><div><strong>Enkelhet framför status.</strong> Cash från bygg → insats i medicin.</div></li>
+            <li><span class="dot"></span><div><strong>Disciplin över motivation.</strong> Små steg, varje vecka.</div></li>
+            <li><span class="dot"></span><div><strong>Fältet är facit.</strong> Sanningen bor där verkliga patienter finns.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission">
+      <h2>Mission</h2>
+      <div class="card">
+        <p>Syftet med den här sidan är trefaldigt:</p>
+        <ol class="list" style="gap:14px">
+          <li><span class="dot"></span><div><strong>Dokumentera resan</strong> från bygg till fältmedicin, utan filter.</div></li>
+          <li><span class="dot"></span><div><strong>Hjälpa andra</strong> med konkreta och ärliga råd om utbildningar, praktik, kostnader och språk.</div></li>
+          <li><span class="dot"></span><div><strong>Fungera som visitkort</strong> mot NGO:er och projekt där mina händer och min uthållighet kan göra nytta.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <h2>Vägkarta</h2>
+      <div class="grid two">
+        <div class="card timeline">
+          <div class="timeline-item">
+            <strong>Nu → Q4 2025</strong><br/>
+            Byggjobb i Norden, träning, spanska varje dag, förbereda PPA/EMT-B/Combat Medic, planera praktik/volontär i Mexiko.
+          </div>
+          <div class="timeline-item">
+            <strong>Q4 2025</strong><br/>
+            PPA International: EMT-B/Combat Medic (plan), kort praktik; fördjupning i trauma (MARCH), dokumentera lärdomar.
+          </div>
+          <div class="timeline-item">
+            <strong>2026</strong><br/>
+            FREC5 och längre praktik/volontär i Mexiko/LatAm. Utvärdera vidare studier/uppdrag (austere/remote).
+          </div>
+          <div class="timeline-item">
+            <strong>Löpande</strong><br/>
+            1) Arbeta för stabil ekonomi. 2) Åka ut, bidra, lära. 3) Skriva ärligt.
+          </div>
+        </div>
+        <div class="card">
+          <div class="kicker">Nyckelkompetenser</div>
+          <div class="grid three" style="gap:12px">
+            <div class="card" style="padding:14px">
+              <div class="badge">Bygg</div>
+              <div class="muted">Armering, form, tungt bygge, uthållighet, säkerhet.</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="badge">Prehospitalt</div>
+              <div class="muted">FREC-spåret, trauma/MARCH, TQ, luftväg, blödningskontroll.</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="badge">Språk</div>
+              <div class="muted">Spanska i fält: triage-fraser, anamnes, lägesrapport.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / PROFIL -->
+    <section id="portfolio">
+      <h2>Min profil</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3 style="margin-top:0">Vad jag kan bidra med</h3>
+          <ul class="list">
+            <li><span class="dot"></span><div><strong>Hårt arbete och tålighet</strong> – van vid långa pass, utomhus, enkla förhållanden.</div></li>
+            <li><span class="dot"></span><div><strong>Grundläggande prehospital kompetens</strong> – fokuserad på trauma, MARCH, säkra basrutiner.</div></li>
+            <li><span class="dot"></span><div><strong>Logistik och ordning</strong> – packning, material, enkla system som funkar i fält.</div></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Söker samarbeten med</h3>
+          <ul class="list">
+            <li><span class="dot"></span><div>NGO:er och kliniker i Mexiko/LatAm som tar emot volontärer/lågbetalda praktikanter.</div></li>
+            <li><span class="dot"></span><div>Projekt som värderar <em>arbetsmoral</em> och <em>låg prestige</em> framför perfekta CV:n.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOGG -->
+    <section id="blogg">
+      <h2>Blogg</h2>
+      <div class="grid two">
+        <!-- Post 1 -->
+        <article class="card post" id="post-forsta-steget">
+          <div class="post-meta">2 oktober 2025 • <span class="badge">Vägval</span></div>
+          <h3>Första steget – varför jag valde FREC5 och Mexiko</h3>
+          <p>Jag började som betongarbetare. Armering, tungt jobb, långa dagar. Det är ett yrke som ger pengar, men inte alltid mening. Efter några år kände jag att jag ville något mer än bara timmar på bygget. Jag ville ha något jag kunde bidra med, inte bara till ett projekt utan till människor.</p>
+          <p>Det var så jag hittade vägen in i medicin. Först FREC3, sedan tanken på FREC5 – en utbildning för att kunna ge avancerad första hjälpen i kris- och riskmiljöer. Det lockade mig direkt. Inte för att bli hjälte, utan för att vara någon som faktiskt kan göra skillnad när det bränner till.</p>
+          <p><strong>Varför Mexiko?</strong> För mig är det kombinationen: det finns möjligheter att öva medicin i verkligheten och chansen att lära spanska. Språket öppnar dörrar i hela Latinamerika, och jag ser framför mig en livsstil där jag kombinerar byggjobb i Norden med medicinska uppdrag i Latinamerika.</p>
+          <p>Det här är mitt första steg. Det är inte en rak väg, och jag vet inte exakt var den leder. Men jag vet att jag inte vill fastna i en enda roll. Jag vill leva på gränsen mellan praktiskt arbete, medicin och äventyr.</p>
+        </article>
+
+        <!-- Post 2 (exempel med konkreta tips) -->
+        <article class="card post" id="post-kostnader-mexiko">
+          <div class="post-meta">Utkast • <span class="badge">Praktiskt</span></div>
+          <h3>Så budgeterar jag tre månader i Mexiko (utkast)</h3>
+          <p class="muted">Checklista och riktpriser – uppdateras efter varje resa.</p>
+          <ul class="list">
+            <li><span class="dot"></span><div>Boende + halvpension (om via partner): <span class="inline-code">≈ 350 € / vecka</span>.</div></li>
+            <li><span class="dot"></span><div>Flyg & försäkring: jag jämför alltid minst tre alternativ och räknar med buffert.</div></li>
+            <li><span class="dot"></span><div>Språkutgifter: app/lektioner + en enkel <em>phrasebook</em> för medicinska fraser.</div></li>
+            <li><span class="dot"></span><div>Oförutsedda utgifter: <span class="inline-code">+15%</span> säkerhetsmarginal.</div></li>
+          </ul>
+          <p class="muted mono">Målsättning: hålla det enkelt, betalningsplaner i Norden, lärdomar publiceras öppet.</p>
+        </article>
+      </div>
+
+      <!-- Liten skrivguide för dig -->
+      <div class="card" style="margin-top:22px">
+        <div class="kicker">Skrivmall (kopiera & fyll i)</div>
+<pre class="mono" style="white-space:pre-wrap; margin:0; padding:12px; border:1px dashed var(--line); border-radius:10px; background:color-mix(in oklab, var(--card) 85%, transparent)">
+Titel: [Kort, konkret, 3–6 ord]
+Datum: [ÅÅÅÅ-MM-DD]
+Etikett: [Vägval/Praktiskt/Spanska/Fält/Träning]
+
+1) Varför jag skriver detta (2–3 rader)
+2) Vad som hände / jag gjorde (5–10 rader)
+3) Lärdomar / kostnader / misstag (punktlista, brutalt ärlig)
+4) Nästa steg (1–2 rader)
+</pre>
+      </div>
+    </section>
+
+    <!-- SPRÅK -->
+    <section id="sprak">
+      <h2>Spanska för fältet</h2>
+      <div class="card">
+        <p class="muted">Snabba fraser som jag övar dagligen; använd i triage och första kontakt.</p>
+        <ul class="list">
+          <li><span class="dot"></span><div><span class="inline-code">¿Dónde le duele?</span> – Var gör det ont?</div></li>
+          <li><span class="dot"></span><div><span class="inline-code">¿Puede respirar bien?</span> – Kan du andas bra?</div></li>
+          <li><span class="dot"></span><div><span class="inline-code">Soy voluntario. Quiero ayudar.</span> – Jag är volontär. Jag vill hjälpa.</div></li>
+          <li><span class="dot"></span><div><span class="inline-code">¿Es alérgico a algún medicamento?</span> – Är du allergisk mot något läkemedel?</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <div class="grid two">
+        <div class="card">
+          <p>Samarbeten, volontärplatser eller tips? Hör av dig.</p>
+          <p><strong>E-post:</strong> <a href="mailto:skrivdinmail@exempel.com">skrivdinmail@exempel.com</a></p>
+          <p class="muted">Länkar (valfritt): <a href="#" aria-disabled="true">LinkedIn</a> · <a href="#" aria-disabled="true">GitHub</a> · <a href="#" aria-disabled="true">Instagram</a></p>
+        </div>
+        <div class="card">
+          <div class="kicker">Nyhetsbrev (manuellt)</div>
+          <p>Vill du få ett mejl när jag publicerar något viktigt? Skicka ett ämne med “<span class="inline-code">Subscribe</span>” till min e-post så lägger jag till dig i listan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Morten Granheim • “Bygga för cash, medicin för mening.”
+  </footer>
+
+  <script>
+    // År i footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Enkel tema-växling (persistens i localStorage)
+    const toggle = document.getElementById('themeToggle');
+    const THEME_KEY = 'pref-theme';
+    const saved = localStorage.getItem(THEME_KEY);
+    if(saved === 'light'){ document.documentElement.style.colorScheme = 'light'; }
+    if(saved === 'dark'){ document.documentElement.style.colorScheme = 'dark'; }
+    toggle.addEventListener('click', ()=>{
+      const current = getComputedStyle(document.documentElement).colorScheme;
+      const next = (current === 'dark') ? 'light' : 'dark';
+      document.documentElement.style.colorScheme = next;
+      localStorage.setItem(THEME_KEY, next);
+    });
+
+    // Mjuk scroll för ankarlänkar
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
